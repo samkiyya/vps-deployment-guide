@@ -158,13 +158,18 @@ Save and exit (Ctrl+O, Enter, Ctrl+X in nano).
 
 MongoDB uses this file to secure communication in a replica set (even for a single node).
 
-Create it:
+- Generate a secure random key file (756 bytes, base64 encoded)
 ```bash
 openssl rand -base64 756 > mongo-keyfile
-chmod 400 mongo-keyfile
+```
+- Set ownership to UID/GID 999 (commonly used by MongoDB container/user)
+```bash
+chown 999:999 mongo-keyfile
+```
+- Restrict permissions (read/write for owner only)
+```bash
 sudo chmod 600 mongo-keyfile
 ```
-
 If `mongo-keyfile` already exists, skip this step.
 
 ---
